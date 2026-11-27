@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explora la selección de café dominicano de Café Cibao.">
+  <title>Catálogo | Café Cibao</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" aria-label="Café Cibao, inicio">
+      <strong>Café Cibao</strong>
+    </a>
+
+    <nav aria-label="Navegación principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="about.html">Nosotros</a></li>
+        <li><a href="catalog.html" aria-current="page">Catálogo</a></li>
+        <li><a href="contact.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section aria-labelledby="titulo-catalogo">
+      <p>Nuestra selección</p>
+      <h1 id="titulo-catalogo">Cafés para cada momento</h1>
+      <p>Conoce el origen y las características de cada opción.</p>
+    </section>
+
+    <section aria-labelledby="titulo-productos">
+      <h2 id="titulo-productos">Productos disponibles</h2>
+
+      <div class="tabla-scroll">
+        <div id="catalogo" aria-live="polite">
+          <p>Cargando el catálogo…</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Café Cibao</p>
+    <p>Desarrollado por <strong>Eliezer Alexander Peña Sepúlveda</strong> | Ingeniería en Sistemas Computacionales — UCATEBA</p>
+  </footer>
+
+  <!-- Procesador de compatibilidad: Chrome ya no incluye XSLT integrado. -->
+  <script src="https://cdn.jsdelivr.net/npm/@tradik/xslt-processor@1.3.5/dist/xslt-processor.browser.min.js"></script>
+
+  <script>
+    async function cargarDocumento(ruta) {
+      const respuesta = await fetch(ruta);
+
+      if (!respuesta.ok) {
+        throw new Error(`No se pudo cargar ${ruta}`);
+      }
+
+      const texto = await respuesta.text();
+      const documento = new DOMParser().parseFromString(texto, "application/xml");
+
+      if (documento.querySelector("parsererror")) {
+        throw new Error(`Hay un error de formato en ${ruta}`);
+      }
+
+      return documento;
+    }
+
+    async function mostrarCatalogo() {
+      const espacioCatalogo = document.getElementById("catalogo");
+
+      try {
+        const [datos, plantilla] = await Promise.all([
+          cargarDocumento("xml/datos.xml"),
+          cargarDocumento("xslt/catalogo.xsl")
+        ]);
+
+        const procesador = new XSLTProcessor();
+        procesador.importStylesheet(plantilla);
+
+        const resultado = procesador.transformToFragment(datos, document);
+
+        if (!resultado) {
+          throw new Error("No se pudo transformar el catálogo.");
+        }
+
+        espacioCatalogo.replaceChildren(resultado);
+      } catch (error) {
+        espacioCatalogo.innerHTML =
+          "<p role=\"alert\">No se pudo cargar el catálogo. Revisa la conexión y los archivos XML/XSLT.</p>";
+        console.error(error);
+      }
+    }
+
+    mostrarCatalogo();
+  </script>
+</body>
+</html>

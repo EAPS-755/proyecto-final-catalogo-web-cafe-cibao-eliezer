@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Comunícate con Café Cibao.">
+  <title>Contacto | Café Cibao</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" aria-label="Café Cibao, inicio">
+      <strong>Café Cibao</strong>
+    </a>
+
+    <nav aria-label="Navegación principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="about.html">Nosotros</a></li>
+        <li><a href="catalog.html">Catálogo</a></li>
+        <li><a href="contact.html" aria-current="page">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section aria-labelledby="titulo-contacto">
+      <p>Estamos para ayudarte</p>
+      <h1 id="titulo-contacto">Contáctanos</h1>
+      <p>Envíanos una pregunta o comentario sobre nuestros cafés.</p>
+    </section>
+
+    <section aria-labelledby="titulo-formulario">
+      <h2 id="titulo-formulario">Escríbenos</h2>
+
+      <form id="formulario-contacto">
+        <label for="nombre">Nombre</label>
+        <input
+          type="text"
+          id="nombre"
+          name="nombre"
+          autocomplete="name"
+          minlength="2"
+          maxlength="60"
+          required
+        >
+
+        <label for="correo">Correo electrónico</label>
+        <input
+          type="email"
+          id="correo"
+          name="correo"
+          autocomplete="email"
+          required
+        >
+
+        <label for="asunto">Asunto</label>
+        <select id="asunto" name="asunto" required>
+          <option value="" selected disabled>Elige una opción</option>
+          <option value="productos">Pregunta sobre un producto</option>
+          <option value="pedido">Información de pedidos</option>
+          <option value="otro">Otro tema</option>
+        </select>
+
+        <label for="mensaje">Mensaje</label>
+        <textarea
+          id="mensaje"
+          name="mensaje"
+          rows="6"
+          minlength="10"
+          maxlength="500"
+          required
+        ></textarea>
+
+        <button type="submit">Validar mensaje</button>
+      </form>
+
+      <p id="respuesta-formulario" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Café Cibao</p>
+    <p>Desarrollado por <strong>Eliezer Alexander Peña Sepúlveda</strong> | Ingeniería en Sistemas Computacionales — UCATEBA</p>
+  </footer>
+
+  <script>
+    const formulario = document.getElementById("formulario-contacto");
+    const respuesta = document.getElementById("respuesta-formulario");
+
+    formulario.addEventListener("submit", function (evento) {
+      evento.preventDefault();
+
+      respuesta.textContent =
+        "Formulario validado. Esta demostración no envía ni guarda el mensaje.";
+      formulario.reset();
+    });
+  </script>
+</body>
+</html>

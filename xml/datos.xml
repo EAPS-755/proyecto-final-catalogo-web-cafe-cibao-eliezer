@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalogo xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:noNamespaceSchemaLocation="productos.xsd">
+  <producto id="C001">
+    <nombre>Barahona Clásico</nombre>
+    <origen>Barahona</origen>
+    <proceso>Lavado</proceso>
+    <tueste>Medio</tueste>
+    <presentacion>340 g</presentacion>
+    <precio>650.00</precio>
+    <descripcion>Perfil sugerido con notas de cacao y nuez.</descripcion>
+  </producto>
+
+  <producto id="C002">
+    <nombre>Jarabacoa Suave</nombre>
+    <origen>Jarabacoa, La Vega</origen>
+    <proceso>Lavado</proceso>
+    <tueste>Claro</tueste>
+    <presentacion>340 g</presentacion>
+    <precio>600.00</precio>
+    <descripcion>Perfil sugerido con notas dulces y ligeras.</descripcion>
+  </producto>
+
+  <producto id="C003">
+    <nombre>Juncalito de Altura</nombre>
+    <origen>Juncalito, Santiago</origen>
+    <proceso>Natural</proceso>
+    <tueste>Medio</tueste>
+    <presentacion>340 g</presentacion>
+    <precio>700.00</precio>
+    <descripcion>Perfil sugerido con notas frutales y aroma intenso.</descripcion>
+  </producto>
+
+  <producto id="C004">
+    <nombre>Ocoa Tradicional</nombre>
+    <origen>San José de Ocoa</origen>
+    <proceso>Lavado</proceso>
+    <tueste>Medio oscuro</tueste>
+    <presentacion>340 g</presentacion>
+    <precio>625.00</precio>
+    <descripcion>Perfil sugerido de sabor tostado y cuerpo marcado.</descripcion>
+  </producto>
+
+  <producto id="C005">
+    <nombre>Peravia de la Casa</nombre>
+    <origen>Peravia</origen>
+    <proceso>Miel</proceso>
+    <tueste>Medio</tueste>
+    <presentacion>250 g</presentacion>
+    <precio>520.00</precio>
+    <descripcion>Perfil sugerido con dulzor suave y notas de caramelo.</descripcion>
+  </producto>
+
+  <producto id="C006">
+    <nombre>La Vega Aromático</nombre>
+    <origen>La Vega</origen>
+    <proceso>Natural</proceso>
+    <tueste>Claro</tueste>
+    <presentacion>250 g</presentacion>
+    <precio>500.00</precio>
+    <descripcion>Perfil sugerido delicado y aromático.</descripcion>
+  </producto>
+</catalogo>

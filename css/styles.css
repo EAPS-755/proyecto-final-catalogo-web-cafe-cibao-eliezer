@@ -1,0 +1,266 @@
+/* Valores de color y tamaño que podemos reutilizar en todo el sitio */
+:root {
+  --color-cafe: #4b2e22;
+  --color-crema: #f7f1e8;
+  --color-acento: #c77b3f;
+  --color-texto: #29231f;
+  --ancho-contenido: 1100px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--color-texto);
+  background: var(--color-crema);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 6%;
+  color: white;
+  background: var(--color-cafe);
+}
+
+header > a {
+  color: white;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+  color: #ffd19e;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 4px;
+}
+
+main section {
+  max-width: var(--ancho-contenido);
+  margin: 0 auto;
+  padding: 3rem 6%;
+}
+
+main section:first-of-type {
+  max-width: none;
+  padding: 6rem 10%;
+  color: white;
+  background:
+    linear-gradient(90deg, rgb(42 25 17 / 88%), rgb(42 25 17 / 30%)),
+    var(--color-cafe);
+}
+
+main section:first-of-type p,
+main section:first-of-type h1,
+main section:first-of-type a {
+  max-width: 680px;
+}
+
+h1 {
+  margin: 0.5rem 0 1rem;
+  font-size: clamp(2.2rem, 6vw, 4.5rem);
+  line-height: 1.1;
+}
+
+h2 {
+  color: var(--color-cafe);
+  font-size: 2rem;
+}
+
+main section a {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.75rem 1.1rem;
+  border-radius: 0.4rem;
+  color: white;
+  background: var(--color-acento);
+  text-decoration: none;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+main section a:hover {
+  background: var(--color-cafe);
+  transform: translateY(-2px);
+}
+
+footer {
+  padding: 1rem 6%;
+  color: white;
+  background: var(--color-cafe);
+  text-align: center;
+}
+
+/* Adaptación para móviles */
+@media (max-width: 600px) {
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  nav ul {
+    gap: 0.75rem;
+  }
+
+  main section:first-of-type {
+    padding: 4rem 7%;
+  }
+}
+
+/* Adaptación para tabletas */
+@media (min-width: 768px) {
+  main section {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+}
+
+/* Adaptación para pantallas grandes */
+@media (min-width: 1024px) {
+  main section:first-of-type {
+    padding-top: 8rem;
+    padding-bottom: 8rem;
+  }
+}
+
+.tabla-scroll {
+  margin-top: 1.5rem;
+  overflow-x: auto;
+  border: 1px solid #e4d8c9;
+  border-radius: 0.75rem;
+  background: white;
+  box-shadow: 0 8px 24px rgb(75 46 34 / 10%);
+}
+
+.tabla-productos {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tabla-productos caption {
+  padding: 1.25rem;
+  color: var(--color-cafe);
+  font-size: 1.15rem;
+  font-weight: bold;
+  text-align: left;
+}
+
+.tabla-productos th,
+.tabla-productos td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid #e9dfd4;
+  vertical-align: top;
+}
+
+.tabla-productos thead {
+  color: white;
+  background: var(--color-cafe);
+}
+
+.tabla-productos tbody tr:nth-child(even) {
+  background: #fbf7f1;
+}
+
+.tabla-productos tbody tr:hover {
+  background: #f3e5d5;
+}
+
+.tabla-productos td:nth-child(6) {
+  color: var(--color-cafe);
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.tabla-productos tbody tr:last-child td {
+  border-bottom: none;
+}
+
+
+#formulario-contacto {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 650px;
+}
+
+#formulario-contacto label {
+  margin-top: 0.6rem;
+  font-weight: bold;
+}
+
+#formulario-contacto input,
+#formulario-contacto select,
+#formulario-contacto textarea {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid #cbb9a5;
+  border-radius: 0.4rem;
+  color: var(--color-texto);
+  background: white;
+  font: inherit;
+}
+
+#formulario-contacto textarea {
+  resize: vertical;
+}
+
+#formulario-contacto input:focus,
+#formulario-contacto select:focus,
+#formulario-contacto textarea:focus {
+  border-color: var(--color-acento);
+  outline: 2px solid rgb(199 123 63 / 20%);
+}
+
+#formulario-contacto button {
+  width: fit-content;
+  margin-top: 0.8rem;
+  padding: 0.8rem 1.2rem;
+  border: 0;
+  border-radius: 0.4rem;
+  color: white;
+  background: var(--color-acento);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+#formulario-contacto button:hover {
+  background: var(--color-cafe);
+  transform: translateY(-2px);
+}
+
+#respuesta-formulario {
+  min-height: 1.5rem;
+  color: var(--color-cafe);
+  font-weight: bold;
+}
+
+footer p {
+  margin: 0.25rem 0;
+  font-size: 0.95rem;
+}
